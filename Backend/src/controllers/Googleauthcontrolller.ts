@@ -36,7 +36,7 @@ export const authSuccess = async (req: AuthenticatedRequest, res: Response) => {
       const tocken = generateAccessToken(userPayload);
       console.log(tocken, "tocken back end");
 
-      res.redirect(`https://clear-view-web.vercel.app/homepage?tocken=${tocken}`);
+      res.redirect(`https://clear-view-topaz.vercel.app/homepage?tocken=${tocken}`);
     } else {
       const options = {
         new: true,
@@ -57,7 +57,7 @@ export const authSuccess = async (req: AuthenticatedRequest, res: Response) => {
         };
         const tocken = generateAccessToken(userPayload);
         console.log(tocken, "tocken back end");
-        res.redirect(`https://clear-view-web.vercel.app/homepage?tocken=${tocken}`);
+        res.redirect(`https://clear-view-topaz.vercel.app/homepage?tocken=${tocken}`);
       }
     }
   } catch (error) {
@@ -66,5 +66,5 @@ export const authSuccess = async (req: AuthenticatedRequest, res: Response) => {
 };
 
 export const authFailure = (req: Request, res: Response) => {
-  res.redirect(`https://clear-view-web.vercel.app/login`);
+  res.redirect(`https://clear-view-topaz.vercel.app/login`);
 };

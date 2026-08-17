@@ -27,7 +27,7 @@ connectDB();
 
   // Define CORS options cleanly
 const corsOptions = {
-  origin: ["http://localhost:5173", "http://127.0.0.1:5173","https://clear-view-web.vercel.app" ],
+  origin: ["http://localhost:5173", "http://127.0.0.1:5173","https://clear-view-topaz.vercel.app" ],
   methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
   allowedHeaders: [
     "Content-Type",
@@ -112,7 +112,7 @@ const io = require("socket.io")(server, {
   pingTimeout: 60000,
   //  The server is waiting for the connection 60 sec in not connectc it will be disconnect
   cors: {
-    origin:["http://localhost:5173","https://clear-view-web.vercel.app"],
+    origin:["http://localhost:5173","https://clear-view-topaz.vercel.app"],
   },
 });
 

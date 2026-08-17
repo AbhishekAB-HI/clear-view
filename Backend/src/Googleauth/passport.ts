@@ -25,7 +25,7 @@ passport.use(
     {
       clientID: process.env.CLIENT_ID as string, // Your Credentials here.
       clientSecret: process.env.CLIENT_SECRET as string, // Your Credentials here.
-      callbackURL: "http://localhost:3000/auth/callback",
+      callbackURL: "https://clear-view-backend-505761978332.asia-south1.run.app/auth/callback",
       passReqToCallback: true,
     },
     function (

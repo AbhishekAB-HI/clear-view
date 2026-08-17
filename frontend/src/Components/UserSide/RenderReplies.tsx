@@ -190,7 +190,7 @@ const CommentSection: React.FC<ChildComponentProps> = ({post,saveid,UpdateLikepo
 
     try {
       const { data } = await axiosClient.post(
-        "http://localhost:3000/api/user/replycomment",
+        "https://clear-view-backend-505761978332.asia-south1.run.app/api/user/replycomment",
         {
           postId,
           commentId,

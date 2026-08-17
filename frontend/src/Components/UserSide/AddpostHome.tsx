@@ -17,7 +17,7 @@ import io, { Socket } from "socket.io-client";
 import { useSelector } from "react-redux";
 import { store } from "../../Redux-store/reduxstore";
 import { createNewPost } from "../../Services/User_API/Createnewpost";
-const ENDPOINT = "http://localhost:3000";
+const ENDPOINT = "https://clear-view-backend-505761978332.asia-south1.run.app";
 let socket: Socket;
 const CreateHomePostModal = ({
   togglepostModal,

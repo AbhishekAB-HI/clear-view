@@ -1,0 +1,8 @@
+node_modules
+.env
+.git
+.gitignore
+app.log
+npm-debug.log
+Dockerfile.ts
+src/Dockerfile

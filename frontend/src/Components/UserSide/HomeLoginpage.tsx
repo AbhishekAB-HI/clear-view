@@ -35,7 +35,7 @@ import { getuserinfomations } from "../../Services/User_API/FollowerApi";
 import { API_USER_URL } from "../Constants/Constants";
 
 let selectedChatCompare: any;
-const ENDPOINT = "http://localhost:3000";
+const ENDPOINT = "https://clear-view-backend-505761978332.asia-south1.run.app";
 let socket: Socket;
 
 

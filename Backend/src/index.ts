@@ -20,14 +20,14 @@ import { Posts } from "./entities/Postentities";
 
 const morganFormat = ":method :url :status :response-time ms";
 const app = express();
-const port = 3000;
+const port = Number(process.env.PORT) || 8080;
 connectDB();
 
 
 
   // Define CORS options cleanly
 const corsOptions = {
-  origin: ["http://localhost:5173", "http://127.0.0.1:5173"],
+  origin: ["http://localhost:5173", "http://127.0.0.1:5173","https://clear-view-web.vercel.app" ],
   methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
   allowedHeaders: [
     "Content-Type",
@@ -62,7 +62,7 @@ app.use(
 
 app.use(
   session({
-    secret: "secret-key",
+    secret:process.env.SESSION_SECRET || "secret-key",
     resave: false,
     saveUninitialized: true,
     cookie: { secure: false },
@@ -104,7 +104,7 @@ app.use("/api/admin", adminRouter);
 app.use("/api/chat", chatRoutes);
 app.use("/api/message", messageRoute);
 
-const server = app.listen(port, () => {
+const server = app.listen(port,"0.0.0.0",  () => {
   console.log(`server is running at :- ${port}`);
 });
 
@@ -112,7 +112,7 @@ const io = require("socket.io")(server, {
   pingTimeout: 60000,
   //  The server is waiting for the connection 60 sec in not connectc it will be disconnect
   cors: {
-    origin: "http://localhost:5173",
+    origin:["http://localhost:5173","https://clear-view-web.vercel.app"],
   },
 });
 

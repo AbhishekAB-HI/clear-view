@@ -52,7 +52,3 @@ coverage/
 # IDE files
 .idea/
 .vscode/
-
-# Optional lockfiles (depending on whether you use npm or yarn)
-package-lock.json
-yarn.lock

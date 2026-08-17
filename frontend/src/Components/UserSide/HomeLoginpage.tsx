@@ -1,9 +1,9 @@
 import { ChangeEvent, useCallback, useEffect, useRef, useState } from "react";
 import logoWeb from "../animations/Animation - 1724244656671.json";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate ,useLocation  } from "react-router-dom";
 import Lottie from "lottie-react";
 import { store } from "../../Redux-store/reduxstore";
-import { clearuserAccessTocken } from "../../Redux-store/redux-slice";
+import { clearuserAccessTocken  ,setUserAccessTocken  } from "../../Redux-store/redux-slice";
 import { FaBars, FaComment, FaPaperPlane, FaUserCircle } from "react-icons/fa";
 import { MdMoreVert } from "react-icons/md";
 import profileimg from "../images/Userlogo.png";
@@ -17,13 +17,7 @@ import Posthomepage from "../UserSide/AddpostHome";
 import { Pagination, Navigation } from "swiper/modules";
 import RenderReplies from "../UserSide/RenderReplies";
 import { Home, MessageSquare, Bell, Plus, InboxIcon } from "lucide-react";
-import {
-  ActiveUsersType,
-  IAllNotification,
-  IPost,
-  Notification,
-  ReplyingToState,
-} from "../Interfaces/Interface";
+import {ActiveUsersType,IAllNotification,IPost,Notification,ReplyingToState} from "../Interfaces/Interface";
 import { Swiper, SwiperSlide } from "swiper/react";
 import debounce from "lodash.debounce";
 import { Heart, Users } from "lucide-react";
@@ -43,7 +37,12 @@ import { API_USER_URL } from "../Constants/Constants";
 let selectedChatCompare: any;
 const ENDPOINT = "http://localhost:3000";
 let socket: Socket;
+
+
 const HomeLoginPage = () => {
+
+ const location = useLocation();
+
   type RootState = ReturnType<typeof store.getState>;
 
   // STATE_MANAGEMENT===============================================================================================================================================================
@@ -61,11 +60,10 @@ const HomeLoginPage = () => {
   const [replyContent, setReplyContent] = useState("");
   const [showMobileSearch, setShowMobileSearch] = useState(false);
   const [AccOpen, setAccOpen] = useState(false);
-  const [SaveAllNotifications, setSaveAllNotifications] = useState<
-    Notification[]
-  >([]);
+  const [SaveAllNotifications, setSaveAllNotifications] = useState<Notification[]>([]);
   const [Category, setCategory] = useState("Allpost");
-  const [showLikesList, setShowLikesList] = useState(false);
+  // const [showLikesList, setShowLikesList] = useState(false);
+  const [showLikesList, setShowLikesList] = useState<string | null>(null);
   const [savelikeNotify, setsavelikeNotify] = useState<IAllNotification>();
   const [Savenewpost, setSavenewpost] = useState<IAllNotification[]>([]);
   const [page, setPage] = useState(1);
@@ -78,6 +76,20 @@ const HomeLoginPage = () => {
   );
 
   const [showpostModal, setShowpostModal] = useState(false);
+
+
+   useEffect(() => {
+  // Extract token from URL query string after Google OAuth redirect
+  const queryParams = new URLSearchParams(location.search);
+  const tokenFromUrl = queryParams.get("tocken") || queryParams.get("token");
+  
+  if (tokenFromUrl) {
+    // Save token to Redux & localStorage
+    dispatch(setUserAccessTocken(tokenFromUrl));
+    // Clean up query string from browser address bar
+    window.history.replaceState({}, document.title, window.location.pathname);
+  }
+}, [location, dispatch]);
 
   moment.updateLocale("en", {
     relativeTime: {
@@ -511,6 +523,8 @@ const HomeLoginPage = () => {
       }
       const response = await commentThePost(postId, userId, comment);
       if (response.success) {
+    
+          findAllthepost(page); 
         debouncedGetAllPost(page);
         setComment("");
         setShowEmojiPicker(false);
@@ -555,9 +569,9 @@ const HomeLoginPage = () => {
       // const response = await likeupdate(postId, userId);
       const { data } = await axiosClient.patch(`${API_USER_URL}/likepost`, {postId,userId});
       if (data.message === "Post liked succesfully") {
+          findAllthepost(page); 
         debouncedGetAllPost(page);
         sendLikePost(data.getupdate);
-        console.log(data.getupdate, "22222222222222222");
       } else {
         toast.error("Post liked Failed");
       }
@@ -589,6 +603,12 @@ const HomeLoginPage = () => {
     setSearchQuery(query);
     setPage(1);
   };
+
+
+
+
+
+
 
   // PAGE VIEW =================================================================================================================================================================
   return (
@@ -1001,7 +1021,7 @@ const HomeLoginPage = () => {
                       </div>
 
                       <div className="mainLikebar flex justify-around mt-4 text-sm sm:text-base">
-                        {showLikesList && (
+                        {showLikesList === post._id && (
                           <div className="absolute z-20 mr-40    w-64 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-md shadow-lg">
                             <div className="p-4  ">
                               <div className="flex items-center justify-between">
@@ -1034,8 +1054,8 @@ const HomeLoginPage = () => {
                         >
                           <div className="relative">
                             <div
-                              onMouseEnter={() => setShowLikesList(true)}
-                              onMouseLeave={() => setShowLikesList(false)}
+                              onMouseEnter={() => setShowLikesList(post._id)}
+                              onMouseLeave={() => setShowLikesList(null)}
                               className="flex items-center hover:text-blue-600 cursor-pointer hover:scale-110 transition-transform duration-200"
                             >
                               <Heart
@@ -1248,7 +1268,7 @@ const HomeLoginPage = () => {
                       </div>
 
                       <div className="mainLikebar flex justify-around mt-4 text-sm sm:text-base">
-                        {showLikesList && (
+                        {showLikesList === post._id && (
                           <div className="absolute z-20 mr-40    w-64 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-md shadow-lg">
                             <div className="p-4  ">
                               <div className="flex items-center justify-between">
@@ -1281,8 +1301,8 @@ const HomeLoginPage = () => {
                         >
                           <div className="relative">
                             <div
-                              onMouseEnter={() => setShowLikesList(true)}
-                              onMouseLeave={() => setShowLikesList(false)}
+                              onMouseEnter={() => setShowLikesList(post._id)}
+                              onMouseLeave={() => setShowLikesList(null)}
                               className="flex items-center hover:text-blue-600 cursor-pointer hover:scale-110 transition-transform duration-200"
                             >
                               <Heart

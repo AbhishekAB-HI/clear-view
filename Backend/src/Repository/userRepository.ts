@@ -3,7 +3,7 @@ import { IUser, IUserReturn } from "../entities/userEntities";
 import { Posts, Postsget } from "../entities/Postentities";
 import newspostSchemadata from "../model/newsModal";
 import UserSchemadata from "../model/userModel";
-import UserTempSchemadata from "../model/Usertempmodel";
+import UserTempSchemadata from "../model/userTempModel";
 import cloudinary from "../config/Cloudinaryconfig";
 import HashPassword from "../Utils/Hashpassword";
 import {
@@ -199,8 +199,7 @@ class userRepository implements IUserRepository {
     }
 
     const newComment = {
-      user: userId,
-
+      user: new mongoose.Types.ObjectId(userId),
       content: comment,
       timestamp: new Date(),
     };
@@ -469,16 +468,27 @@ class userRepository implements IUserRepository {
     });
     const savethepost = await postDetails.save();
 
-    const sameuser = postDetails.LikeNotifications.filter((postdetail: any) => {
+    // const sameuser = postDetails.LikeNotifications.filter((postdetail: any) => {
+    //   return (
+    //     postdetail.postuserId[0].toString() ===
+    //     postdetail.likeduserId.toString()
+    //   );
+    // });
+
+    // if (sameuser) {
+    //   return [];
+    // }
+        const sameuser = postDetails.LikeNotifications.some((postdetail: any) => {
       return (
-        postdetail.postuserId[0].toString() ===
-        postdetail.likeduserId.toString()
+        postdetail.postuserId?.toString() ===
+        postdetail.likeduserId?.toString()
       );
     });
 
     if (sameuser) {
       return [];
     }
+
 
     return savethepost;
   }

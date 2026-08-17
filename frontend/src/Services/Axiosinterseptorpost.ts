@@ -9,7 +9,7 @@ import { CONTENT_TYPE_MULTER } from "../Components/Constants/Constants";
 
 // ClientNew;
 const axiosClientPost = axios.create({
-  baseURL: "http://localhost:5173",
+  baseURL: "http://127.0.0.1:5173",
   headers: {
     "Content-Type": CONTENT_TYPE_MULTER,
   },
@@ -50,7 +50,7 @@ axiosClientPost.interceptors.response.use(
 
         if (refreshToken) {
           const { data } = await axios.post(
-            "http://localhost:3000/auth/refreshtoken",
+            "http://127.0.0.1:5173/auth/refreshtoken",
             { refreshToken }
           );
 

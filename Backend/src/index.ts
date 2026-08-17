@@ -20,7 +20,27 @@ import { Posts } from "./entities/Postentities";
 
 const morganFormat = ":method :url :status :response-time ms";
 const app = express();
+const port = 3000;
 connectDB();
+
+
+
+  // Define CORS options cleanly
+const corsOptions = {
+  origin: ["http://localhost:5173", "http://127.0.0.1:5173"],
+  methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+  allowedHeaders: [
+    "Content-Type",
+    "Authorization",
+    "refresh-token",
+    "X-Requested-With",
+  ],
+  credentials: true,
+  optionsSuccessStatus: 204,
+};
+// Enable CORS & handle preflight OPTIONS for all routes
+app.use(cors(corsOptions));
+app.options("*", cors(corsOptions));
 
 app.use(
   morgan(morganFormat, {
@@ -38,7 +58,7 @@ app.use(
   })
 );
 
-const port = 3000;
+
 
 app.use(
   session({
@@ -46,30 +66,33 @@ app.use(
     resave: false,
     saveUninitialized: true,
     cookie: { secure: false },
-  }))
-
-app.use(
-  cors({
-    origin: "http://localhost:5173",
-    methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
-    allowedHeaders: ["Content-Type", "Authorization"],
-    credentials: true,
   })
 );
 
-app.options("*", (req, res) => {
-  res.setHeader("Access-Control-Allow-Origin", "http://localhost:5173");
-  res.setHeader(
-    "Access-Control-Allow-Methods",
-    "GET, POST, PUT, PATCH, DELETE, OPTIONS"
-  );
-  res.setHeader(
-    "Access-Control-Allow-Headers",
-    "Content-Type, Authorization, refresh-token"
-  );
-  res.setHeader("Access-Control-Allow-Credentials", "true");
-  res.sendStatus(204);
-});
+
+
+// app.use(
+//   cors({
+//     origin: "http://localhost:5173",
+//     methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
+//     allowedHeaders: ["Content-Type", "Authorization"],
+//     credentials: true,
+//   })
+// );
+
+// app.options("*", (req, res) => {
+//   res.setHeader("Access-Control-Allow-Origin", "http://localhost:5173");
+//   res.setHeader(
+//     "Access-Control-Allow-Methods",
+//     "GET, POST, PUT, PATCH, DELETE, OPTIONS"
+//   );
+//   res.setHeader(
+//     "Access-Control-Allow-Headers",
+//     "Content-Type, Authorization, refresh-token"
+//   );
+//   res.setHeader("Access-Control-Allow-Credentials", "true");
+//   res.sendStatus(204);
+// });
 
 app.use(passportauth.initialize());
 app.use(passportauth.session());

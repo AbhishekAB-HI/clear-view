@@ -7,7 +7,6 @@ class AdminController {
   async adminLogin(req: Request, res: Response): Promise<void> {
     try {
 
-      console.log("3333333333333333333333333333333333333")
       const userData = req.body;
       let userdata = await this.adminservises.verifyUser(userData);
       if (userdata) {

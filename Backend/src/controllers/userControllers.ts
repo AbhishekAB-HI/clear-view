@@ -195,18 +195,34 @@ class UserController {
     }
   }
 
-  async LikePost(req: Request, res: Response) {
+    async LikePost(req: Request, res: Response) {
     try {
       const { postId, userId } = req.body;
       if (!postId) {
-        res.status(400).json({ message: "PostId is required" });
+        return res.status(400).json({ message: "PostId is required" });
       }
       const getupdate = await this.userService.passLikePostID(postId, userId);
-      res.status(200).json({ message: "Post liked succesfully", getupdate });
-    } catch (error) {
+      return res.status(200).json({ message: "Post liked succesfully", getupdate });
+    } catch (error: any) {
       console.log(error);
+      return res.status(500).json({ message: error.message || "Internal server error" });
     }
   }
+
+
+  // async LikePost(req: Request, res: Response) {
+  //   try {
+      
+  //     const { postId, userId } = req.body;
+  //     if (!postId) {
+  //       res.status(400).json({ message: "PostId is required" });
+  //     }
+  //     const getupdate = await this.userService.passLikePostID(postId, userId);
+  //     res.status(200).json({ message: "Post liked succesfully", getupdate });
+  //   } catch (error) {
+  //     console.log(error);
+  //   }
+  // }
 
   async getProfileview(req: Request, res: Response) {
     try {
@@ -295,22 +311,41 @@ class UserController {
     }
   }
 
-  async commentPost(req: Request, res: Response) {
+    async commentPost(req: Request, res: Response) {
     try {
       const { postId, userId, comment } = req.body;
       if (!postId || !userId || !comment) {
-        res.status(400).json({ message: "Id or message not get" });
+        return res.status(400).json({ message: "Id or message not get" });
       }
       const getupdate = await this.userService.passCommentPostID(
         postId,
         userId,
         comment
       );
-      res.status(200).json({ message: "Post Commented succesfully" });
-    } catch (error) {
+      return res.status(200).json({ message: "Post Commented succesfully" });
+    } catch (error: any) {
       console.log(error);
+      return res.status(500).json({ message: error.message || "Internal server error" });
     }
   }
+
+
+  // async commentPost(req: Request, res: Response) {
+  //   try {
+  //     const { postId, userId, comment } = req.body;
+  //     if (!postId || !userId || !comment) {
+  //       res.status(400).json({ message: "Id or message not get" });
+  //     }
+  //     const getupdate = await this.userService.passCommentPostID(
+  //       postId,
+  //       userId,
+  //       comment
+  //     );
+  //     res.status(200).json({ message: "Post Commented succesfully" });
+  //   } catch (error) {
+  //     console.log(error);
+  //   }
+  // }
 
   async getIduser(req: Request, res: Response) {
     try {

@@ -6,7 +6,7 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "start": "nodemon --exec ts-node src/index.ts",
-    "build":"tsc --build"
+    "build": "tsc --build"
   },
   "keywords": [],
   "author": "",
@@ -43,11 +43,12 @@
     "@types/lodash.debounce": "^4.0.9",
     "@types/mongoose": "^5.11.97",
     "@types/morgan": "^1.9.9",
-    "@types/node": "^22.2.0",
+    "@types/node": "^22.20.1",
     "@types/node-cron": "^3.0.11",
     "@types/nodemailer": "^6.4.15",
     "@types/passport": "^1.0.16",
     "@types/passport-google-oauth2": "^0.1.10",
-    "typescript": "^5.5.4"
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
   }
 }

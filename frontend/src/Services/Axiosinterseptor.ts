@@ -8,7 +8,7 @@ import toast from "react-hot-toast";
 
 // ClientNew;
 const axiosClient = axios.create({
-  baseURL: "http://localhost:5173",
+  baseURL: "http://127.0.0.1:5173",
   headers: {
     "Content-Type": "application/json",
   },
@@ -47,7 +47,7 @@ axiosClient.interceptors.response.use(
 
         if (refreshToken) {
           const { data } = await axios.post(
-            "http://localhost:3000/auth/refreshtoken",
+            "http://127.0.0.1:5173/auth/refreshtoken",
             { refreshToken }
           );
 
